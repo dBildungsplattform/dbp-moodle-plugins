@@ -28,12 +28,11 @@ jobs:
           git remote set-url --push origin https://x-access-token:$GHPAT@github.com/dBildungsplattform/dbp-moodle-plugin-oidc.git
           # Dry-run push to see if there are changes
           git push --mirror --dry-run
-          if git push --mirror --dry-run | grep -q '->'; then
+          if git push --mirror --dry-run 2>&1 | grep -q -- '->'; then
             echo "needs_push=true" >> $GITHUB_ENV
           else
             echo "needs_push=false" >> $GITHUB_ENV
           fi
-
 
       - name: Push to GitHub Mirror (dbp-moodle-plugin-oidc)
         if: env.needs_push == 'true'
