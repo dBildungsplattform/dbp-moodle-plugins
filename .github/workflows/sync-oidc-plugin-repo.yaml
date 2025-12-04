@@ -1,19 +1,15 @@
-name: Sync OICD Repo with eLeDia GitLab
+name: Sync OIDC Repo with eLeDia GitLab
 
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: '0 * * * *' # Hourly sync
-
+  push:
+    branches:
+      - DBP-1783-Support-OIDC-plugin
 
 jobs:
   sync:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Install Git
-        run: sudo apt-get update && sudo apt-get install -y git
-
       - name: Clone GitLab repo
         env:
           GLPAT: ${{ secrets.GL_PAT_ELEDIA }}
