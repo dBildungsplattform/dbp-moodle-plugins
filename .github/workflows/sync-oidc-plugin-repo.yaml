@@ -1,9 +1,9 @@
 name: Sync OIDC Repo with eLeDia GitLab
 
 on:
-  push:
-    branches:
-      - DBP-1783-Support-OIDC-plugin
+  workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *' # Hourly sync
 
 jobs:
   sync:
@@ -14,7 +14,7 @@ jobs:
         env:
           GLPAT: ${{ secrets.GL_PAT_ELEDIA }}
         run: |
-          git clone --mirror https://oauth2:$GLPAT@gitlab.eledia.de/restricted/dataport/oidc gitlab-mirror        
+          git clone --mirror https://oauth2:$GLPAT@gitlab.eledia.de/restricted/dataport/oidc gitlab-mirror
       - name: Check if push is needed
         id: check_push
         env:
