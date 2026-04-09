@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '0 * * * *' # Hourly sync
+  push:
+    branches:
+      - DBP-1783-Support-OIDC-plugin
 
 jobs:
   sync:
